@@ -4,16 +4,12 @@
 
 setup_commands:
   - "pip install -r requirements.txt"
-  # - add every other setup step here, in order (env vars, downloads, etc.)
+  - "python -m playwright install chromium"
 
 run_commands:
   - "python src/main.py --help"
-  # - the real command(s) that actually run your solution
+  - "python src/main.py --url https://example.com --output-dir reports"
+  - "python src/main.py demo --output-dir reports"
 
-test_commands: []
-  # optional -- commands that run your own tests/checks, if you have any
-
-notes: ""
-  # anything we should know before running this (e.g. "needs a GPU",
-  # "takes about 10 minutes", "expects a sample dataset already present
-  # under data/, see docs/ for where to get it")
+test_commands:
+  - "pytest tests/ -v"

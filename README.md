@@ -1,13 +1,19 @@
-# Problem 2.4: Website Health Checker
+# Task 9 — Website Health Checker
 
-## Submission instructions
+An autonomous multi-tier website health monitoring agent combining deterministic probers (DNS, SSL, HTTP) with selective headless Chromium validation and cognitive SRE reasoning.
 
-1. Install the **AIntropy Grader Bot** GitHub App (https://github.com/apps/aintropy-grader-bot) and grant it access to your fork, if you haven't already — we can't evaluate your submission without this.
-2. Put your code under `src/`.
-3. Put your write-up under `docs/` — markdown, slides, a notebook, or another format of your choosing are all fine, as long as it's committed in this repo.
-4. Fill in `run.yaml` with the **exact** commands needed to set up and run your code. We run these commands exactly as written to evaluate your submission — this is the one part of the submission we read literally, not loosely: if `run.yaml` doesn't work, we can't see your code run.
-5. Push to your own fork's default branch any time during your test's time limit. No pull request is needed or expected.
+## Directory Structure
+- `src/`: Core implementation (probers, browser checker, cognitive diagnoser, scoring engine, orchestrator, CLI).
+- `specs/`: Engineering specifications (`prd.md`, `tech-stack.md`, `architecture.md`, `rules.md`, `implementation.md`, `progress.md`).
+- `tests/`: 85 unit, integration, and 10-scenario synthetic benchmark tests.
+- `docs/`: Technical writeup (`writeup.md`), 5-minute presentation script (`presentation.md`), and documentation hub (`README.md`).
+- `run.yaml`: Evaluator configuration.
 
-Once you start the test you have until your test's time limit to complete the assignment — see your invitation email for the exact duration. We ignore any commits pushed to your repo after that.
+## Quickstart
+```bash
+# Run non-interactive demonstration
+python src/main.py demo
 
-Questions? careers@aintropy.ai
+# Run test suite
+pytest tests/ -v
+```
